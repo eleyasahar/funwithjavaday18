@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun with JS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Fun with JS</h1>
+    <div class="container">
+        <button id="mode-toggle">Toggle Dark/Light Mode</button>
+        <button id="change-color">Change Div Background Color</button>
+        <button id="fact-button">Hover for a Fact</button>
+        <button id="add-div">Add a Random Div</button>
+    </div>
+
+    <hr>
+
+    <div id="color-divs">
+        <h2>Change My Color</h2>
+        <div class="color-box"></div>
+        <div class="color-box"></div>
+        <div class="color-box"></div>
+    </div>
+
+    <hr>
+
+    <div id="random-divs-container">
+        <h2>Randomly Added Divs</h2>
+    </div>
+
+    <script>
+        // Button 1: Toggle Dark/Light Mode
+        const modeToggleBtn = document.getElementById('mode-toggle');
+        const body = document.body;
+
+        modeToggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+        });
+
+        // Button 2: Change Div Background Color
+       gi const changeColorBtn = document.getElementById('change-color');
+        const colorDivs = document.querySelectorAll('.color-box');
+        const colors = ['#FF5733', '#33FF57', '#5733FF', '#33FFFF', '#FFFF33'];
+        let colorIndex = 0;
+
+        changeColorBtn.addEventListener('click', () => {
+            colorDivs.forEach(div => {
+                div.style.backgroundColor = colors[colorIndex];
+            });
+            colorIndex = (colorIndex + 1) % colors.length;
+        });
+
+        // Button 3: Hover for a Fact
+        const factBtn = document.getElementById('fact-button');
+        const facts = [
+            'The average person walks the equivalent of five times around the world in their lifetime.',
+            'A group of flamingos is called a "flamboyance."',
+            'Honey never spoils.',
+            'The shortest war in history was between Britain and Zanzibar on August 27, 1896. Zanzibar surrendered after 38 minutes.'
+        ];
+
+        factBtn.addEventListener('mouseenter', () => {
+            const randomFact = facts[Math.floor(Math.random() * facts.length)];
+            alert(randomFact);
+        });
+
+        // Button 4: Add a Random Div
+        const addDivBtn = document.getElementById('add-div');
+        const randomDivsContainer = document.getElementById('random-divs-container');
+        let divCount = 1;
+
+        addDivBtn.addEventListener('click', () => {
+            const newDiv = document.createElement('div');
+            newDiv.className = 'random-div';
+            newDiv.textContent = `Div ${divCount}`;
+            randomDivsContainer.appendChild(newDiv);
+            divCount++;
+        });
+    </script>
+</body>
+</html>
